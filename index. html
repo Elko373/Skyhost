@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SkyHost Panel</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: #0b1020;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+header {
+  background: #151d32;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+h1 { color: #55a6ff; margin: 0; }
+.card {
+  background: #151d32;
+  padding: 20px;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+.status { color: #ffcc55; font-weight: bold; }
+button {
+  border: 0;
+  padding: 12px 17px;
+  margin: 5px 3px 5px 0;
+  border-radius: 9px;
+  color: white;
+  background: #2878e8;
+  font-size: 15px;
+}
+.stop { background: #d94354; }
+input { margin-top: 12px; max-width: 100%; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>☁ SkyHost</h1>
+  <p>Minecraft Server Panel</p>
+</header>
+
+<div class="card">
+  <h2>My Server</h2>
+  <p>Status: <span class="status" id="status">Offline</span></p>
+  <button onclick="startServer()">▶ Start</button>
+  <button class="stop" onclick="stopServer()">■ Stop</button>
+  <button onclick="restartServer()">↻ Restart</button>
+</div>
+
+<div class="card">
+  <h2>Server Software</h2>
+  <p>Version: Minecraft 1.21.1</p>
+  <p>Software: NeoForge</p>
+</div>
+
+<div class="card">
+  <h2>Mod Manager</h2>
+  <p>Telefonundan .jar mod fayllarını seç:</p>
+  <input type="file" accept=".jar" multiple
+  onchange="showMods(this)">
+  <ul id="mods"></ul>
+</div>
+
+<div class="card">
+  <h2>Players</h2>
+  <p>Oyunçu idarəetməsi sonrakı mərhələdə əlavə olunacaq.</p>
+</div>
+
+<script>
+function startServer() {
+  document.getElementById("status").textContent = "Starting...";
+}
+function stopServer() {
+  document.getElementById("status").textContent = "Offline";
+}
+function restartServer() {
+  document.getElementById("status").textContent = "Restarting...";
+}
+function showMods(input) {
+  const list = document.getElementById("mods");
+  list.innerHTML = "";
+  for (const file of input.files) {
+    const li = document.createElement("li");
+    li.textContent = file.name;
+    list.appendChild(li);
+  }
+}
+</script>
+
+</body>
+</html>
